@@ -1,0 +1,23 @@
+[tools]
+python = "3.12"
+
+[env]
+# This not working?
+"_.source" = """
+if [ -f "/opt/ros/jazzy/setup.bash" ];then
+  source "/opt/ros/jazzy/setup.bash"
+else
+  echo Install jazzy
+fi
+
+if [ -f "./install/setup.bash" ]; then
+  source ./install/setup.bash
+fi
+"""
+
+ROS_DISTRO = { required = true }
+
+
+[tasks.clean]
+description = "Remove build, install, and log directories"
+run = "rm -rf build/ install/ log/"
